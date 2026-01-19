@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI-first Venture Holding</title>
+  <meta name="description" content="Prezentare clara (5 minute) a ecosistemului AI-first Venture Holding: ce este, cum functioneaza, cum intra/iese valoarea, ce NU este." />
+  <style>
+    :root{
+      --bg:#0b0f19;
+      --text:#e5e7eb;
+      --muted:#c0c7d2;
+      --line:rgba(255,255,255,.10);
+      --accent:#60a5fa;
+      --accent2:#a78bfa;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --danger:#f87171;
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+
+    html,body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 700px at 20% 0%, rgba(96,165,250,.12), transparent 60%),
+        radial-gradient(900px 600px at 80% 10%, rgba(167,139,250,.10), transparent 55%),
+        rgba(34,44,60,1);
+      color:var(--text);
+      line-height:1.45;
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:24px; background:transparent;}
+
+    /* Top bar */
+    .top{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,15,25,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .top .wrap{display:flex; align-items:center; justify-content:space-between; gap:14px; padding:14px 24px;}
+    .brand{display:flex; align-items:center; gap:10px; text-decoration:none;}
+    .logo{
+      width:34px; height:34px; border-radius:12px;
+      background: linear-gradient(135deg, rgba(96,165,250,.95), rgba(167,139,250,.95));
+      box-shadow: 0 8px 20px rgba(96,165,250,.25);
+    }
+    .brand strong{font-size:14px; letter-spacing:.2px}
+    .nav{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .nav a{color:var(--muted); text-decoration:none; font-size:13px; padding:8px 10px; border-radius:12px;}
+    .nav a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+
+    /* Hero */
+    .hero{padding:26px 0 6px;}
+    .grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .grid{grid-template-columns:1fr} }
+
+    h1{margin:0 0 10px; font-size:42px; line-height:1.05; letter-spacing:-.6px;}
+    @media (max-width: 520px){ h1{font-size:34px} }
+    .lead{color:#e5e7eb; font-size:16px; margin:0 0 16px; max-width:62ch}
+
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin:10px 0 18px}
+    .pill{
+      font-size:12px; color:rgba(229,231,235,.95);
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(148,163,184,.22);
+      padding:8px 10px; border-radius:999px;
+    }
+    .pill b{color:var(--text)}
+
+    .card{
+      background: linear-gradient(180deg, rgba(56,70,92,.98), rgba(44,58,78,.98));
+      border: 1px solid rgba(148,163,184,.40);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(0,0,0,.45);
+    }
+    .card .in{padding:18px;}
+
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:14px}
+    .btn{
+      appearance:none; border:0; cursor:pointer;
+      padding:10px 14px; border-radius:14px;
+      font-size:13px; font-weight:650;
+      color:#0b0f19;
+      background: linear-gradient(135deg, rgba(96,165,250,1), rgba(167,139,250,1));
+      box-shadow: 0 12px 30px rgba(96,165,250,.25);
+    }
+    .btn:hover{filter:brightness(1.05)}
+    .btn2{
+      appearance:none; border:1px solid rgba(255,255,255,.14);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 14px; border-radius:14px;
+      font-size:13px; font-weight:650; cursor:pointer;
+    }
+    .btn2:hover{background:rgba(255,255,255,.09)}
+
+    .mini{color:var(--muted); font-size:12px}
+
+    /* Right hero panel */
+    .keylist{display:grid; gap:10px;}
+    .k{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px; border-radius:16px;
+      background:rgba(15,23,42,.92);
+      border:1px solid rgba(148,163,184,.22);
+    }
+    .dot{width:10px; height:10px; border-radius:99px; margin-top:4px; flex:none;}
+    .dot.ok{background:rgba(52,211,153,.95)}
+    .dot.warn{background:rgba(251,191,36,.95)}
+    .dot.danger{background:rgba(248,113,113,.95)}
+    .k b{display:block; font-size:13px; margin-bottom:2px}
+    .k span{display:block; font-size:12px; color:#e5e7eb}
+
+    /* Section */
+    section{padding:18px 0; background:rgba(34,44,60,1);}
+    .secHead{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:0 0 10px}
+    .secHead h2{margin:0; font-size:22px; letter-spacing:-.2px}
+    .secHead p{margin:0; color:#e5e7eb; font-size:13px; max-width:72ch}
+
+    .cols{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    @media (max-width: 920px){ .cols{grid-template-columns:1fr} }
+
+    .box{
+      background:rgba(56,70,92,.98);
+      border:1px solid rgba(148,163,184,.40);
+      border-radius: var(--radius);
+      padding:16px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    .box h3{margin:0 0 8px; font-size:15px}
+    .box p{margin:0; color:#e5e7eb; font-size:13px}
+
+    ul.clean{margin:10px 0 0; padding:0; list-style:none; display:grid; gap:8px}
+    ul.clean li{
+      display:flex; gap:10px; align-items:flex-start;
+      color:var(--text);
+      font-size:13px;
+    }
+
+    .tick{width:18px; height:18px; border-radius:8px; display:grid; place-items:center; flex:none;
+      background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.22); color:rgba(52,211,153,.95);
+      font-weight:900; font-size:12px; margin-top:1px
+    }
+    .x{
+      background:rgba(248,113,113,.12); border:1px solid rgba(248,113,113,.22); color:rgba(248,113,113,.95);
+    }
+
+    /* Flow */
+    .flow{display:grid; grid-template-columns: 1.2fr .8fr; gap:14px; align-items:stretch}
+    @media (max-width: 920px){ .flow{grid-template-columns:1fr} }
+
+    .svgWrap{overflow:hidden}
+    svg{max-width:100%; height:auto; display:block}
+
+    /* FAQ */
+    details{
+      background:rgba(15,23,42,.92);
+      border:1px solid rgba(148,163,184,.22);
+      border-radius:16px;
+      padding:12px 14px;
+    }
+    details + details{margin-top:10px}
+    summary{cursor:pointer; font-weight:700; font-size:13px; list-style:none}
+    summary::-webkit-details-marker{display:none}
+    details p{margin:10px 0 0; color:#e5e7eb; font-size:13px}
+
+    /* Footer */
+    footer{padding:22px 0 40px; color:var(--muted); font-size:12px}
+    .foot{
+      display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      border-top:1px solid var(--line); padding-top:14px
+    }
+
+    .tag{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 10px; border-radius:999px;
+      background:rgba(15,23,42,.92);
+      border:1px solid rgba(148,163,184,.22);
+      color:var(--muted)
+    }
+    .tag i{width:10px; height:10px; border-radius:50%; background:rgba(96,165,250,.9)}
+
+    /* Small utility */
+    .muted{color:var(--muted)}
+    .note{font-size:12px; color:var(--muted); margin:8px 0 0}
+    .hr{height:1px; background:var(--line); margin:14px 0}
+
+    /* Modal */
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(2,6,23,.65); backdrop-filter: blur(8px); z-index:50;}
+    .modal.show{display:flex;}
+    .modalCard{width:min(720px, 100%); border-radius:20px; background:linear-gradient(180deg, rgba(56,70,92,.98), rgba(44,58,78,.98)); border:1px solid rgba(148,163,184,.40); box-shadow: 0 20px 60px rgba(0,0,0,.55);}
+    .modalHead{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:14px 16px; border-bottom:1px solid rgba(148,163,184,.22)}
+    .modalTitle{font-weight:800; font-size:14px;}
+    .modalSub{color:var(--muted); font-size:12px; margin-top:2px}
+    .modalClose{appearance:none; border:1px solid rgba(148,163,184,.28); background:rgba(15,23,42,.70); color:var(--text); width:34px; height:34px; border-radius:12px; cursor:pointer; font-size:18px; line-height:0}
+    .modalClose:hover{background:rgba(15,23,42,.85)}
+    .modalBody{padding:14px 16px; display:grid; gap:10px}
+    .modalText{color:#e5e7eb; font-size:13px}
+    .modalTA{width:100%; min-height:120px; resize:vertical; border-radius:14px; padding:12px; border:1px solid rgba(148,163,184,.28); background:rgba(15,23,42,.70); color:var(--text); font-size:13px; line-height:1.45;}
+    .modalActions{display:flex; gap:10px; justify-content:flex-end; padding:0 16px 16px}
+
+    /* Tiny test badge */
+    .testBadge{display:none; margin-left:10px; font-size:12px; color:rgba(229,231,235,.85)}
+    .testBadge.show{display:inline}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Acasa">
+        <span class="logo" aria-hidden="true"></span>
+        <strong>AI-first Venture Holding</strong>
+      </a>
+      <nav class="nav" aria-label="Navigatie">
+        <a href="#ce-este">Ce este</a>
+        <a href="#cum-functioneaza">Cum functioneaza</a>
+        <a href="#valoare">Value In/Out</a>
+        <a href="#equity-token">Equity / Token / Listare</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top" class="wrap">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="grid">
+        <div class="card">
+          <div class="in">
+            <h1>Ecosistem care construieste si scaleaza afaceri reale, cu AI ca infrastructura interna.</h1>
+            <p class="lead">
+              Nu este un startup. Nu este un fond. Nu este un proiect crypto. Este o arhitectura de holding construita din prima zi
+              pentru crestere mare, controlata si legala.
+            </p>
+
+            <div class="pillrow" aria-label="Mesaje cheie">
+              <span class="pill"><b>Structura</b> inaintea afacerilor</span>
+              <span class="pill"><b>Risc</b> izolat pe entitati</span>
+              <span class="pill"><b>Intrare/iesire</b> fara blocaje</span>
+              <span class="pill"><b>Optionalitate</b> pentru equity si listare</span>
+            </div>
+
+            <div class="ctaRow">
+              <button class="btn" type="button" onclick="document.querySelector('#cum-functioneaza').scrollIntoView({behavior:'smooth'})">
+                Intelege modelul in 2 minute
+              </button>
+              <button class="btn2" type="button" onclick="document.querySelector('#faq').scrollIntoView({behavior:'smooth'})">
+                Intrebari incomode (FAQ)
+              </button>
+              <span class="mini">Fara promisiuni de randament. Fara equity automat. Fara token public la inceput.</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <div class="in">
+            <div class="keylist">
+              <div class="k">
+                <span class="dot ok" aria-hidden="true"></span>
+                <div>
+                  <b>Ce face</b>
+                  <span>Integreaza afaceri existente + lanseaza afaceri noi, cu reguli comune.</span>
+                </div>
+              </div>
+              <div class="k">
+                <span class="dot warn" aria-hidden="true"></span>
+                <div>
+                  <b>Ce NU face</b>
+                  <span>Nu vinde promisiuni. Nu colecteaza bani ca un fond. Nu amesteca equity cu token.</span>
+                </div>
+              </div>
+              <div class="k">
+                <span class="dot ok" aria-hidden="true"></span>
+                <div>
+                  <b>De ce rezista</b>
+                  <span>Fiecare business are entitate separata. Esuarea unuia nu darama ecosistemul.</span>
+                </div>
+              </div>
+              <div class="k">
+                <span class="dot danger" aria-hidden="true"></span>
+                <div>
+                  <b>Ce e optional</b>
+                  <span>Equity extins, tokenizare, listare. Se activeaza doar strategic, dupa validare.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hr"></div>
+            <div class="tag"><i aria-hidden="true"></i><span>Principiu: scale-ready, not scale-now</span></div>
+            <p class="note">Structura este pregatita pentru scalare mare, dar nu forteaza scalarea prematur.</p>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- CE ESTE -->
+    <section id="ce-este">
+      <div class="secHead">
+        <h2>Ce este, concret</h2>
+        <p>Un ecosistem economic + juridic + operational. Holdingul exista prima data. Afacerile sunt atasate ulterior.</p>
+      </div>
+      <div class="cols">
+        <div class="box">
+          <h3>Este</h3>
+          <p>O structura care poate coordona multe afaceri, fara sa concentreze riscul intr-una singura.</p>
+          <ul class="clean">
+            <li><span class="tick">✓</span><span>Holding ca infrastructura (reguli, guvernanta, standarde).</span></li>
+            <li><span class="tick">✓</span><span>Afacerile ruleaza pe entitati separate (izolare de risc).</span></li>
+            <li><span class="tick">✓</span><span>Intrare/iesire planificata: cash, business, IP, munca, active.</span></li>
+            <li><span class="tick">✓</span><span>Evolutie juridica etapizata: SRL → SA → listare (optional).</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Nu este</h3>
+          <p>Confuziile apar des aici. Le taiem din start.</p>
+          <ul class="clean">
+            <li><span class="tick x">×</span><span>Nu este un fond clasic si nu colecteaza bani ca un fond de investitii.</span></li>
+            <li><span class="tick x">×</span><span>Nu este o firma de servicii construita pe executie manuala ca scop principal.</span></li>
+            <li><span class="tick x">×</span><span>Nu este un proiect de token speculativ si nu promite randamente.</span></li>
+            <li><span class="tick x">×</span><span>Nu ofera equity automat la intrare si nu ofera control prin participare.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUM FUNCTIONEAZA -->
+    <section id="cum-functioneaza">
+      <div class="secHead">
+        <h2>Cum functioneaza (modelul de baza)</h2>
+        <p>Ideea centrala: ecosistemul este infrastructura. Afacerea este o instanta. Riscul nu se propaga.</p>
+      </div>
+
+      <div class="flow">
+        <div class="box svgWrap">
+          <h3>Flux simplificat (vizual)</h3>
+          <p class="muted">Un diagram clar ajuta mai mult decat 20 de paragrafe.</p>
+
+          <svg viewBox="0 0 900 420" role="img" aria-label="Flux: Ecosistem -> Afaceri -> Fluxuri -> Exit">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="rgba(96,165,250,0.95)"/>
+                <stop offset="1" stop-color="rgba(167,139,250,0.95)"/>
+              </linearGradient>
+              <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="rgba(0,0,0,.35)" />
+              </filter>
+            </defs>
+
+            <rect x="30" y="40" rx="22" ry="22" width="310" height="140" fill="rgba(15,23,42,.95)" stroke="rgba(148,163,184,.25)" filter="url(#sh)"/>
+            <rect x="30" y="40" rx="22" ry="22" width="310" height="44" fill="url(#g1)" opacity="0.95"/>
+            <text x="52" y="70" font-size="16" font-weight="700" fill="#020617">ECOSISTEM (Holding)</text>
+            <text x="52" y="104" font-size="13" fill="#e5e7eb">Reguli + guvernanta + standarde</text>
+            <text x="52" y="128" font-size="13" fill="#e5e7eb">Orchestrare + AI intern</text>
+            <text x="52" y="152" font-size="13" fill="#e5e7eb">Control strategic centralizat</text>
+
+            <path d="M350 110 C 420 110, 420 110, 490 110" fill="none" stroke="rgba(96,165,250,.9)" stroke-width="4"/>
+            <polygon points="490,110 474,102 474,118" fill="rgba(96,165,250,.9)"/>
+
+            <rect x="510" y="30" rx="22" ry="22" width="360" height="170" fill="rgba(15,23,42,.95)" stroke="rgba(148,163,184,.25)" filter="url(#sh)"/>
+            <text x="532" y="64" font-size="16" font-weight="700" fill="#f3f4f6">AFACERI (entitati separate)</text>
+
+            <rect x="532" y="82" rx="16" ry="16" width="150" height="52" fill="rgba(52,211,153,.10)" stroke="rgba(52,211,153,.22)"/>
+            <text x="552" y="114" font-size="13" font-weight="700" fill="#f3f4f6">Business A</text>
+
+            <rect x="700" y="82" rx="16" ry="16" width="150" height="52" fill="rgba(96,165,250,.10)" stroke="rgba(96,165,250,.22)"/>
+            <text x="720" y="114" font-size="13" font-weight="700" fill="#f3f4f6">Business B</text>
+
+            <rect x="532" y="140" rx="16" ry="16" width="318" height="44" fill="rgba(251,191,36,.10)" stroke="rgba(251,191,36,.22)"/>
+            <text x="552" y="168" font-size="13" font-weight="700" fill="#f3f4f6">Business C / Pilot / Spin-off</text>
+
+            <path d="M690 208 C 690 250, 690 250, 690 292" fill="none" stroke="rgba(167,139,250,.9)" stroke-width="4"/>
+            <polygon points="690,292 682,276 698,276" fill="rgba(167,139,250,.9)"/>
+
+            <rect x="340" y="300" rx="22" ry="22" width="530" height="90" fill="rgba(15,23,42,.95)" stroke="rgba(148,163,184,.25)" filter="url(#sh)"/>
+            <text x="362" y="334" font-size="16" font-weight="700" fill="#f3f4f6">FLUXURI CONTRACTUALE</text>
+            <text x="362" y="358" font-size="13" fill="#e5e7eb">servicii • licente IP • redevente • revenue share • alocari bugetare</text>
+            <text x="362" y="382" font-size="13" fill="#e5e7eb">nimic implicit: totul documentat, reversibil</text>
+
+            <rect x="30" y="210" rx="18" ry="18" width="310" height="180" fill="rgba(30,41,59,.95)" stroke="rgba(248,113,113,.35)"/>
+            <text x="52" y="244" font-size="15" font-weight="700" fill="#f3f4f6">Principiu critic: izolare de risc</text>
+            <text x="52" y="270" font-size="13" fill="#e5e7eb">Falimentul unei entitati:</text>
+            <text x="52" y="294" font-size="13" fill="#e5e7eb">• nu afecteaza ecosistemul</text>
+            <text x="52" y="318" font-size="13" fill="#e5e7eb">• nu afecteaza alte afaceri</text>
+            <text x="52" y="342" font-size="13" fill="#e5e7eb">• nu afecteaza community layer</text>
+          </svg>
+
+          <p class="note">Daca vrei, pot adapta vizualul pentru brand + versiune light pentru mobile.</p>
+        </div>
+
+        <div class="box">
+          <h3>Explicatie in 6 puncte</h3>
+          <ul class="clean">
+            <li><span class="tick">1</span><span><b>Ecosistemul</b> defineste regulile, nu afacerile.</span></li>
+            <li><span class="tick">2</span><span>Fiecare business are <b>entitate separata</b> (risc izolat).</span></li>
+            <li><span class="tick">3</span><span>Holdingul <b>nu concentreaza</b> riscul operational intr-o singura firma.</span></li>
+            <li><span class="tick">4</span><span>Fluxurile sunt <b>contractuale</b>: servicii, licente, redevente, revenue share.</span></li>
+            <li><span class="tick">5</span><span>Scalarea este <b>activata</b> ulterior, nu fortata din start.</span></li>
+            <li><span class="tick">6</span><span>Token/equity/listare sunt <b>optiuni</b>, nu promisiuni.</span></li>
+          </ul>
+
+          <div class="hr"></div>
+          <h3>De retinut</h3>
+          <p class="muted">"Scale-ready, not scale-now" inseamna: design pentru milioane, operare initiala simpla si legala.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUE IN/OUT -->
+    <section id="valoare">
+      <div class="secHead">
+        <h2>Value In / Value Out (fara promisiuni)</h2>
+        <p>Intrarea este flexibila. Iesirea este definita ca optiune, nu ca garantie. Nimeni nu e blocat by design.</p>
+      </div>
+
+      <div class="cols">
+        <div class="box">
+          <h3>Ce poate intra (Value In)</h3>
+          <ul class="clean">
+            <li><span class="tick">✓</span><span>Cash (aport / plata / investitie etapizata).</span></li>
+            <li><span class="tick">✓</span><span>Afaceri existente (mai multe modele: subsidiara, JV, minoritar, licentiere).</span></li>
+            <li><span class="tick">✓</span><span>IP si know-how (licentiat, nu confiscat).</span></li>
+            <li><span class="tick">✓</span><span>Munca operationala (roluri, livrare, executie).</span></li>
+            <li><span class="tick">✓</span><span>Active (tangibile/intangibile), unde are sens economic.</span></li>
+          </ul>
+          <p class="note">Totul este evaluat, documentat si reversibil.</p>
+        </div>
+
+        <div class="box">
+          <h3>Ce poti primi (Value Received)</h3>
+          <ul class="clean">
+            <li><span class="tick">✓</span><span>Drepturi economice (fara control), in functie de contributie.</span></li>
+            <li><span class="tick">✓</span><span>Acces la infrastructura: standarde, procese, orchestrare, AI intern.</span></li>
+            <li><span class="tick">✓</span><span>Revenue share / licente / mecanisme de upside, definite contractual.</span></li>
+            <li><span class="tick">✓</span><span>Optional: conversii conditionate (equity / instrumente digitale), doar prin decizie.</span></li>
+          </ul>
+          <div class="hr"></div>
+          <p class="muted"><b>Important:</b> intrarea nu inseamna automat equity, vot, dividende sau randament garantat.</p>
+        </div>
+      </div>
+
+      <div class="cols" style="margin-top:14px">
+        <div class="box">
+          <h3>UIV (Unitatea Interna de Valoare) - ce inseamna</h3>
+          <p>UIV este o unitate interna de evidenta a valorii recunoscute in ecosistem.</p>
+          <ul class="clean">
+            <li><span class="tick">✓</span><span>NU este equity, NU este token, NU e tranzactionabila.</span></li>
+            <li><span class="tick">✓</span><span>Ajuta la ordine, evaluare, si conversii conditionate ulterior.</span></li>
+            <li><span class="tick">✓</span><span>Este baza pentru scalare fara haos (multi-entity, multi-participant).</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Tier-uri - de ce exista</h3>
+          <p>Tier-urile sunt un mod simplu de a comunica pozitia in ecosistem fara a expune valori financiare.</p>
+          <ul class="clean">
+            <li><span class="tick">✓</span><span>Maxim 5 niveluri (de la Contributor la Core Partner).</span></li>
+            <li><span class="tick">✓</span><span>Trecerea intre Tier-uri nu este automata si nu este garantata.</span></li>
+            <li><span class="tick">✓</span><span>Tier-ul determina acces si responsabilitati, nu valoare publica.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EQUITY/TOKEN/LISTING -->
+    <section id="equity-token">
+      <div class="secHead">
+        <h2>Equity / Token / Listare (optionalitate, nu promisiune)</h2>
+        <p>Separarea straturilor de capital este intentionata. Altfel, structura se rupe juridic si economic.</p>
+      </div>
+
+      <div class="cols">
+        <div class="box">
+          <h3>Straturi de capital (pe scurt)</h3>
+          <ul class="clean">
+            <li><span class="tick">✓</span><span><b>Equity</b>: control, guvernanta, decizie. Nu e intrare in masa.</span></li>
+            <li><span class="tick">✓</span><span><b>Drepturi economice</b>: participare fara vot/control.</span></li>
+            <li><span class="tick">✓</span><span><b>Token</b>: acces/aliniere/participare, doar daca si cand e validat legal.</span></li>
+            <li><span class="tick">✓</span><span><b>Cash & assets</b>: evaluate contractual, mapate pe un strat clar.</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Ce NU facem la inceput (protectie)</h3>
+          <ul class="clean">
+            <li><span class="tick x">×</span><span>Nu lansam token public fara cadru legal clar.</span></li>
+            <li><span class="tick x">×</span><span>Nu distribuim equity necontrolat.</span></li>
+            <li><span class="tick x">×</span><span>Nu comunicam timeline de listare.</span></li>
+            <li><span class="tick x">×</span><span>Nu folosim termeni care pot parea oferta publica sau promisiune de randament.</span></li>
+          </ul>
+          <p class="note">Aceasta disciplina pastreaza optiunile viitoare: SA, investitori institutionali, BVB, international.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASED LAUNCH -->
+    <section id="faze">
+      <div class="secHead">
+        <h2>Lansare etapizata (fara refaceri)</h2>
+        <p>Designul este gandit ca holding din prima zi, dar activarea e graduala.</p>
+      </div>
+
+      <div class="cols">
+        <div class="box">
+          <h3>Faza 0: Design (fara expunere publica)</h3>
+          <p>Arhitectura, reguli, value-in/out, capital layers, guvernanta.</p>
+          <p class="note">Scop: sa nu existe refactorizare dureroasa mai tarziu.</p>
+        </div>
+        <div class="box">
+          <h3>Faza 1: SRL Preholding (operare)</h3>
+          <p>Integrare pilot, contractare, licentiere IP/know-how, test economic si operational.</p>
+          <p class="note">Afaceri pot intra prin contract, fara transfer de equity.</p>
+        </div>
+      </div>
+
+      <div class="cols" style="margin-top:14px">
+        <div class="box">
+          <h3>Faza 2: Holding SA (cand are sens)</h3>
+          <p>Activata doar la praguri: masa critica, cashflow stabil, nevoie de equity structurat, capital extern.</p>
+        </div>
+        <div class="box">
+          <h3>Faza 3: Token / Equity / Capital Markets</h3>
+          <p>Modular: token utilitar/economic, equity listat, structuri hibride, piete multiple.</p>
+          <p class="note">Optional si separat validat legal.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="secHead">
+        <h2>FAQ (intrebari incomode)</h2>
+        <p>Daca cineva pune intrebarile astea, inseamna ca incepe sa inteleaga modelul corect.</p>
+      </div>
+
+      <details>
+        <summary>De ce nu ofera equity automat la intrare?</summary>
+        <p>Pentru ca equity inseamna control si guvernanta. Intrarea in ecosistem poate fi financiara, operationala sau strategica, dar nu trebuie sa forteze structura de control. Conversiile, daca exista, sunt selective si documentate.</p>
+      </details>
+      <details>
+        <summary>Este acesta un fond de investitii?</summary>
+        <p>Nu. Nu functioneaza ca un fond si nu promite randamente. Fluxurile si alocarile sunt contractuale, cu entitati separate si izolare de risc.</p>
+      </details>
+      <details>
+        <summary>Ce se intampla daca o afacere din ecosistem esueaza?</summary>
+        <p>Prin design, esecul unei entitati nu trebuie sa afecteze ecosistemul sau celelalte afaceri. Izolarea riscului este obligatorie (entitati separate, fara garantii incrucisate, contracte clare).</p>
+      </details>
+      <details>
+        <summary>Tokenul inseamna profit garantat?</summary>
+        <p>Nu. Tokenul nu este equity si nu promite randament. Este tratat ca strat optional, activat doar dupa validare legala separata.</p>
+      </details>
+      <details>
+        <summary>Listarea la bursa este un obiectiv sigur?</summary>
+        <p>Nu. Este o optiune strategica. Nu se comunica timeline-uri si nu se trateaza ca promisiune. Se activeaza doar daca ecosistemul este matur si contextul de piata o justifica.</p>
+      </details>
+
+      <div class="hr"></div>
+      <div class="box">
+        <h3>CTA neutru (legal-safe)</h3>
+        <p>Daca vrei sa intelegi rapid modelul pentru un business existent sau un aport de IP/cash, cea mai buna discutie este pe un caz concret (pilot).</p>
+        <div class="ctaRow">
+          <button class="btn" type="button" onclick="openNextSteps()">Ce facem concret acum</button>
+          <button class="btn2" type="button" onclick="copySummary()">Copiaza rezumat (30 sec)</button>
+          <button class="btn2" type="button" onclick="downloadSummary()">Descarca rezumat (.txt)</button>
+          <button class="btn2" type="button" onclick="downloadPresentation()">Descarca prezentarea (.html)</button>
+          <span class="mini" id="copied" aria-live="polite"></span>
+          <span class="mini" id="copyhint" style="display:none">Daca nu functioneaza copy automat, vei primi o caseta cu textul pentru copiere manuala.</span>
+          <span class="testBadge" id="testBadge">Self-test: OK</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <d
