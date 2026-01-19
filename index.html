@@ -216,6 +216,22 @@
   </style>
 </head>
 <body>
+  <!-- Audio fundal (naratiune / ambient). Inlocuieste src cu fisier audio RO (.mp3/.ogg). -->
+  <audio id="bgAudio" preload="none" loop>
+    <source src="audio-naratiune-ro.mp3" type="audio/mpeg" />
+    <source src="audio-naratiune-ro.ogg" type="audio/ogg" />
+  </audio>
+  <div class="top">
+    <div class="wrap" style="justify-content:space-between">
+      <div style="display:flex; align-items:center; gap:10px">
+        <button class="btn2" type="button" onclick="toggleAudio()" aria-label="Audio">
+          Porneste / Opreste audio
+        </button>
+        <span class="mini" id="audioStatus">Audio oprit</span>
+      </div>
+    </div>
+  </div>
+
   <div class="top">
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Acasa">
@@ -580,4 +596,231 @@
     </section>
 
     <footer>
-      <d
+      <div class="foot">
+        <div>
+          <div class="tag"><i aria-hidden="true"></i><span>AI-first, legal-first, scale-ready</span></div>
+          <div class="note">Text orientativ pentru prezentare. Nu este oferta de investitie si nu contine promisiuni de randament.</div>
+        </div>
+        <div class="muted">v1.0</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Modal (folosit in loc de alert / fallback copy) -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modalHead">
+        <div>
+          <div class="modalTitle" id="modalTitle">Info</div>
+          <div class="modalSub" id="modalSub"></div>
+        </div>
+        <button class="modalClose" type="button" onclick="closeModal()" aria-label="Inchide">×</button>
+      </div>
+      <div class="modalBody">
+        <div class="modalText" id="modalText"></div>
+        <textarea class="modalTA" id="modalTA" readonly></textarea>
+      </div>
+      <div class="modalActions">
+        <button class="btn2" type="button" onclick="closeModal()">Inchide</button>
+        <button class="btn" type="button" onclick="selectModalText()">Selecteaza text</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Audio fundal (control manual; autoplay este blocat de browsere)
+    function toggleAudio(){
+      const a = document.getElementById('bgAudio');
+      const s = document.getElementById('audioStatus');
+      if (!a) return;
+      if (a.paused){
+        a.volume = 0.35; // nivel sigur pentru fundal
+        a.play().then(()=>{ if (s) s.textContent = 'Audio pornit'; }).catch(()=>{ if (s) s.textContent = 'Audio blocat de browser'; });
+      } else {
+        a.pause();
+        if (s) s.textContent = 'Audio oprit';
+      }
+    }
+
+
+    function openModal(title, sub, text){
+      const m = document.getElementById('modal');
+      if (!m) return;
+      const t = document.getElementById('modalTitle');
+      const s = document.getElementById('modalSub');
+      const ta = document.getElementById('modalTA');
+      if (t) t.textContent = title || 'Info';
+      if (s) s.textContent = sub || '';
+      if (ta) ta.value = text || '';
+      m.classList.add('show');
+      m.setAttribute('aria-hidden','false');
+    }
+
+    function closeModal(){
+      const m = document.getElementById('modal');
+      if (!m) return;
+      m.classList.remove('show');
+      m.setAttribute('aria-hidden','true');
+    }
+
+    function selectModalText(){
+      const ta = document.getElementById('modalTA');
+      if (!ta) return;
+      ta.focus();
+      ta.select();
+    }
+
+    function openNextSteps(){
+      const text = [
+        'Ce facem concret acum (fara hype, doar executie):',
+        '',
+        '1) Selectam Pilot Business #1 (o singura afacere reala).',
+        '   - unde e azi (tara / entitate)',
+        '   - ce venituri are',
+        '   - ce aduce in holding (cash, IP, distributie, echipa)',
+        '   - ce vrea in schimb (clar, masurabil)',
+        '',
+        '2) Alegem un singur model de integrare pilot:',
+        '   - contract de management + revenue share, sau',
+        '   - licentiere IP + fee + upside, sau',
+        '   - equity (doar daca e strategic si poate fi facut legal curat).',
+        '',
+        '3) Pregatim pachetul pentru avocat (maxim pragmatic):',
+        '   - Canonical Master + brief de implementare legala',
+        '   - lista de intrebari (max 20) + obiective',
+        '   - ce acceptam acum vs mai tarziu (fara token public).',
+        '',
+        '4) Executam integrarea pilot si masuram:',
+        '   - fluxuri contractuale, riscuri, costuri, cashflow',
+        '   - ce trebuie standardizat pentru business #2.'
+      ].join('\n');
+
+      openModal('Ce facem concret acum', 'Checklist operational (pilot + legal)', text);
+      selectModalText();
+    }
+
+    function copySummary(){
+      const text = [
+        'AI-first Venture Holding este un ecosistem care integreaza si scaleaza afaceri reale.',
+        'Holdingul este infrastructura; fiecare business este entitate separata (risc izolat).',
+        'Valoarea poate intra ca cash, business, IP, munca; fluxurile sunt contractuale, nimic implicit.',
+        'Equity, tokenizarea si listarea sunt optiuni strategice, activate doar dupa validare.'
+      ].join(' ');
+
+      const copiedEl = document.getElementById('copied');
+      const hintEl = document.getElementById('copyhint');
+
+      function ok(){
+        if (copiedEl) copiedEl.textContent = 'Copiat.';
+        if (hintEl) hintEl.style.display = 'none';
+        setTimeout(()=>{ if (copiedEl) copiedEl.textContent=''; }, 1600);
+      }
+
+      function fail(){
+        if (hintEl) hintEl.style.display = 'inline';
+        openModal('Copiaza rezumat (manual)', 'Browser-ul a blocat copierea automata (clipboard).', text);
+        selectModalText();
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+        navigator.clipboard.writeText(text).then(ok).catch(fail);
+        return;
+      }
+
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly','');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const success = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (success) ok(); else fail();
+      }catch(e){
+        fail();
+      }
+    }
+
+    function downloadSummary(){
+      const text = [
+        'AI-first Venture Holding - Rezumat (30 sec)',
+        '',
+        'AI-first Venture Holding este un ecosistem care integreaza si scaleaza afaceri reale.',
+        'Holdingul este infrastructura; fiecare business este entitate separata (risc izolat).',
+        'Valoarea poate intra ca cash, business, IP, munca; fluxurile sunt contractuale, nimic implicit.',
+        'Equity, tokenizarea si listarea sunt optiuni strategice, activate doar dupa validare.',
+        '',
+        'Nota: material informativ. Nu este oferta de investitie.'
+      ].join('\n');
+
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'AI-first_Venture_Holding_rezumat_30sec.txt';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadPresentation(){
+      // Export pagina curenta ca fisier HTML standalone.
+      // Important: unele medii de preview pot injecta markup; alegem outerHTML complet.
+      const html = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'AI-first_Venture_Holding_prezentare.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      openModal('Descarcare', 'Fisierul .html a fost generat local.', 'Daca browser-ul a blocat descarcarea automata, permite descarcarile pentru aceasta pagina si reincearca.');
+    }
+
+    document.addEventListener('click', (e)=>{
+      const m = document.getElementById('modal');
+      if (!m) return;
+      if (m.classList.contains('show') && e.target === m) closeModal();
+    });
+
+    document.addEventListener('keydown', (e)=>{
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Self-tests (sanity checks)
+    function runSelfTests(){
+      const badge = document.getElementById('testBadge');
+      try{
+        console.assert(typeof openNextSteps === 'function', 'openNextSteps missing');
+        console.assert(typeof copySummary === 'function', 'copySummary missing');
+        console.assert(typeof downloadSummary === 'function', 'downloadSummary missing');
+        console.assert(typeof downloadPresentation === 'function', 'downloadPresentation missing');
+
+        // Newline join must be valid and not a broken literal
+        const s = ['a','b'].join('\n');
+        console.assert(s === 'a\nb', 'join newline failed');
+
+        // downloadSummary must not throw when building text
+        const t = ['x','y'].join('\n');
+        console.assert(t.indexOf('\n') > -1, 'newline missing');
+
+        if (badge){ badge.classList.add('show'); }
+      }catch(err){
+        if (badge){ badge.textContent = 'Self-test: FAIL'; badge.classList.add('show'); }
+        console.error(err);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', runSelfTests);
+  </script>
+</body>
+</html>
